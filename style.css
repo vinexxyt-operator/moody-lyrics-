@@ -1,0 +1,116 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 380px;
+  min-height: 500px;
+  background: #090909;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.player {
+  padding: 22px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: #858585;
+}
+
+.status {
+  font-size: 10px;
+  color: #999;
+  letter-spacing: 1px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.track-icon {
+  width: 55px;
+  height: 55px;
+  border: 1px solid #555;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: linear-gradient(145deg, #252525, #101010);
+}
+
+.track-info {
+  min-width: 0;
+}
+
+.track-info h2 {
+  font-size: 16px;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.track-info p {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+.divider {
+  height: 1px;
+  background: #292929;
+  margin: 25px 0;
+}
+
+.section-heading {
+  font-size: 10px;
+  color: #888;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.lyrics {
+  height: 285px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 2;
+  font-size: 14px;
+  color: #bdbdbd;
+  text-align: center;
+  padding: 8px;
+}
+
+.lyrics::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lyrics::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #292929;
+  padding-top: 15px;
+  font-size: 9px;
+  color: #666;
+  letter-spacing: 1px;
+}
