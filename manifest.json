@@ -4,18 +4,26 @@
   "name": "Moody Lyrics",
   "version": "1.0.0",
   "description": "A beautiful synchronized lyrics experience for your music.",
+
   "permissions": [
     "storage"
   ],
+
   "host_permissions": [
     "https://lrclib.net/*",
     "https://music.youtube.com/*",
     "https://open.spotify.com/*"
   ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
   "action": {
     "default_title": "Moody Lyrics",
     "default_popup": "popup.html"
   },
+
   "content_scripts": [
     {
       "matches": [

@@ -2,73 +2,102 @@
 (() => {
   "use strict";
 
-  let lastSong = "";
+  // Prevent duplicate initialization
+  if (window.__moodyLyricsStarted) return;
+  window.__moodyLyricsStarted = true;
+
+  let lastSongKey = "";
+
+  function getText(selectors) {
+    for (const selector of selectors) {
+      const element = document.querySelector(selector);
+      const text = element?.textContent?.trim();
+
+      if (text) return text;
+    }
+
+    return "";
+  }
 
   function detectSong() {
     let title = "";
     let artist = "";
 
-    // YouTube Music
+    // YouTube Music detection
     if (location.hostname === "music.youtube.com") {
-      title =
-        document.querySelector(
-          ".title.ytmusic-player-bar"
-        )?.textContent?.trim() || "";
 
-      artist =
-        document.querySelector(
-          ".byline.ytmusic-player-bar"
-        )?.textContent?.trim() || "";
+      title = getText([
+        ".title.ytmusic-player-bar",
+        "ytmusic-player-bar .title"
+      ]);
+
+      artist = getText([
+        ".byline.ytmusic-player-bar",
+        "ytmusic-player-bar .byline"
+      ]);
+
     }
 
-    // Spotify Web Player
+    // Spotify detection
     if (location.hostname === "open.spotify.com") {
-      title =
-        document.querySelector(
-          '[data-testid="context-item-link"]'
-        )?.textContent?.trim() || "";
 
-      artist =
-        document.querySelector(
-          '[data-testid="context-item-info-artist"]'
-        )?.textContent?.trim() || "";
+      title = getText([
+        '[data-testid="context-item-info-title"] a',
+        '[data-testid="context-item-info-title"]'
+      ]);
+
+      artist = getText([
+        '[data-testid="context-item-info-artist"] a',
+        '[data-testid="context-item-info-artist"]'
+      ]);
+
     }
 
+    // Wait if no song is detected
     if (!title) return;
 
     const song = {
       title,
-      artist,
+      artist: artist || "Unknown artist",
       source: location.hostname,
       url: location.href
     };
 
+    // Avoid sending duplicate songs
     const songKey = `${song.title}-${song.artist}`;
 
-    if (songKey === lastSong) return;
+    if (songKey === lastSongKey) return;
 
-    lastSong = songKey;
+    lastSongKey = songKey;
 
-    console.log("[Moody Lyrics] Song detected:", song);
+    console.log("[Moody Lyrics] Detected:", song);
 
-    window.dispatchEvent(
-      new CustomEvent("moody-lyrics-song", {
-        detail: song
-      })
-    );
+    // Send song information to background.js
+    chrome.runtime.sendMessage({
+      type: "MOODY_SONG_DETECTED",
+      song
+    }).catch(error => {
+      console.warn("[Moody Lyrics] Message failed:", error);
+    });
+
   }
 
-  // Detect songs when playback information changes
+  // Watch for changes in the music player
   const observer = new MutationObserver(detectSong);
 
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-    characterData: true
-  });
+  if (document.body) {
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  }
 
+  // Initial detection
   detectSong();
 
   // Periodic fallback
   setInterval(detectSong, 3000);
+
 })();
+    
